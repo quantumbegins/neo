@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rajesh Arts — Futuristic Cinematic Academy</title>
+  <meta name="description" content="Rajesh Arts — Futuristic Cinematic Academy. Learn neon sketching, cyber painting, and digital unrealism in a futuristic, cinematic environment.">
+  <meta property="og:title" content="Rajesh Arts — Futuristic Cinematic Academy">
+  <meta property="og:description" content="Unleash the future of art with Rajesh Arts. Futuristic courses, glowing galleries, and cinematic creativity.">
+  <meta property="og:type" content="website">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Outfit:wght@300;400;600&family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root{
+      --bg: #020202;
+      --txt: #fff;
+      --accent1: #ff007c;
+      --accent2: #00ffe5;
+      --accent3: #7c3cff;
+      --glass: rgba(255,255,255,.05);
+      --stroke: rgba(255,255,255,.2);
+    }
+    *{box-sizing:border-box; margin:0; padding:0}
+    html{scroll-behavior:smooth;}
+    body{
+      font-family: 'Outfit', sans-serif;
+      background: radial-gradient(circle at 20% 30%, rgba(255,0,124,.2), transparent 60%),
+                  radial-gradient(circle at 80% 70%, rgba(0,255,229,.2), transparent 60%),
+                  linear-gradient(160deg, #050505, #0f0f0f);
+      color:var(--txt);
+      overflow-x:hidden;
+    }
+
+    /* HEADER + NAV */
+    header{
+      position:fixed; top:0; width:100%; z-index:999;
+      backdrop-filter:blur(15px);
+      background:rgba(0,0,0,.5);
+      border-bottom:1px solid var(--stroke);
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 40px;
+      animation: glowPulse 6s ease-in-out infinite;
+    }
+    @keyframes glowPulse{ 50%{ box-shadow:0 0 25px var(--accent1), 0 0 50px var(--accent2);} }
+    .logo{
+      font-family:'Orbitron', sans-serif; font-weight:800; font-size:26px; letter-spacing:2px;
+      background: linear-gradient(90deg, var(--accent1), var(--accent2), var(--accent3));
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    }
+    nav{display:flex; align-items:center;}
+    nav a{color:#aaa; margin:0 14px; text-decoration:none; font-weight:600; position:relative}
+    nav a::after{content:""; position:absolute; bottom:-4px; left:0; width:0; height:2px; background:var(--accent2); transition:.3s}
+    nav a:hover{color:var(--txt)}
+    nav a:hover::after{width:100%}
+    .menu-toggle{display:none; flex-direction:column; cursor:pointer;}
+    .menu-toggle span{height:3px;width:25px;background:var(--txt);margin:4px 0;border-radius:2px;}
+    @media(max-width:768px){
+      nav{display:none;flex-direction:column;position:absolute;top:70px;right:20px;background:rgba(0,0,0,.9);padding:20px;border-radius:12px}
+      nav.active{display:flex;}
+      .menu-toggle{display:flex;}
+    }
+
+    /* HERO */
+    .hero{
+      height:100vh; display:flex; align-items:center; justify-content:center; flex-direction:column;
+      text-align:center; position:relative; overflow:hidden;
+    }
+    .hero h1{
+      font-size:clamp(40px,8vw,100px); font-family:'Orbitron',sans-serif; font-weight:800;
+      background:linear-gradient(90deg, var(--accent1), var(--accent2), var(--accent3));
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+      text-shadow:0 0 20px rgba(255,255,255,.2);
+      animation: textFlicker 4s infinite;
+    }
+    .hero p{font-size:20px; max-width:600px; margin-top:20px; color:#bbb; animation:fadeUp 2s ease forwards; opacity:0}
+    @keyframes fadeUp{ to{ opacity:1; transform:translateY(-10px);} }
+    @keyframes textFlicker{0%,18%,22%,25%,53%,57%,100%{opacity:1}20%,24%,55%{opacity:.3}}
+
+    .neon-btn{
+      margin-top:40px; padding:16px 36px; border:none; font-size:20px; font-weight:700;
+      border-radius:50px; color:var(--txt); cursor:pointer;
+      background:linear-gradient(90deg, var(--accent1), var(--accent2), var(--accent3));
+      box-shadow:0 0 20px var(--accent2),0 0 40px var(--accent1);
+      transition: transform .2s;
+    }
+    .neon-btn:hover{transform:scale(1.05);}
+
+    /* FLOATING CUBES */
+    .cube{
+      position:absolute; width:60px; height:60px;
+      background:linear-gradient(45deg,var(--accent1),var(--accent2));
+      animation: floatCube 20s infinite linear;
+      opacity:0.4; transform: rotate3d(1,1,0,45deg);
+    }
+    @keyframes floatCube{
+      from{transform:translateY(100vh) rotate3d(1,1,0,0deg);}
+      to{transform:translateY(-20vh) rotate3d(1,1,0,360deg);}
+    }
+
+    section{padding:120px 40px; text-align:center;}
+    h2{font-family:'Orbitron',sans-serif; font-size:42px; margin-bottom:30px;}
+    .card-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:24px;}
+    .card{
+      background:var(--glass); border:1px solid var(--stroke); border-radius:20px; padding:24px;
+      backdrop-filter:blur(15px);
+      transition:transform .3s, box-shadow .3s;
+    }
+    .card:hover{transform:translateY(-10px) scale(1.02); box-shadow:0 0 30px var(--accent2);}
+
+    /* === ABOUT SECTION CLASSY === */
+    .about-section {
+      padding: 150px 40px;
+      text-align: center;
+      background: radial-gradient(circle at center, rgba(255,255,255,0.04), rgba(0,0,0,0.9));
+      overflow: hidden;
+      position: relative;
+    }
+    .about-header h2 {
+      font-family:'Playfair Display', serif;
+      font-size: 60px;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, var(--accent1), var(--accent2), var(--accent3));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: glowTitle 4s infinite alternate;
+    }
+    .about-header span { text-shadow: 0 0 15px var(--accent2); }
+    .about-header .subtitle {
+      color: #aaa; font-size: 20px; margin-bottom: 70px;
+      animation: fadeSlideUp 1.5s ease;
+    }
+    .about-container {
+      display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; perspective: 1000px;
+    }
+    .about-card {
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(15px);
+      border: 2px solid rgba(255,255,255,0.15);
+      border-radius: 20px;
+      width: 300px; padding: 40px 25px;
+      color: #ddd; box-shadow: 0 0 20px rgba(0,0,0,0.6);
+      transition: all 0.4s ease;
+      transform: translateY(50px) scale(0.9);
+      opacity: 0;
+      animation: cardReveal 1.5s forwards;
+    }
+    .about-card:nth-child(1){ animation-delay: 0.3s; }
+    .about-card:nth-child(2){ animation-delay: 0.6s; }
+    .about-card:nth-child(3){ animation-delay: 0.9s; }
+    .about-card:hover {
+      transform: scale(1.05) rotateY(10deg);
+      border-color: var(--accent2);
+      box-shadow: 0 0 30px var(--accent2);
+    }
+    .about-card .icon {
+      font-size: 50px; margin-bottom: 20px;
+      animation: float 3s infinite ease-in-out;
+    }
+    .about-card h3 {
+      font-size: 26px; color: var(--accent1); margin-bottom: 15px;
+      animation: fadeSlideUp 1.2s ease;
+    }
+    .about-card p {
+      font-size: 16px; line-height: 1.6; color: #ccc;
+      animation: fadeIn 2s ease;
+    }
+    @keyframes glowTitle {0% { text-shadow: 0 0 20px var(--accent1);}100% { text-shadow: 0 0 40px var(--accent3);} }
+    @keyframes fadeSlideUp {0% {opacity:0; transform:translateY(30px);}100% {opacity:1; transform:translateY(0);} }
+    @keyframes fadeIn {0% {opacity:0;}100% {opacity:1;} }
+    @keyframes cardReveal {0% {opacity:0; transform:translateY(50px) scale(0.9);}100% {opacity:1; transform:translateY(0) scale(1);} }
+    @keyframes float {0%,100% {transform: translateY(0);}50% {transform: translateY(-10px);} }
+
+    /* === SOCIAL ICONS === */
+    #socials {
+      padding: 80px 40px;
+      text-align: center;
+      background: rgba(255,255,255,0.03);
+      border-top: 1px solid var(--stroke);
+    }
+
+    #socials h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 36px;
+      margin-bottom: 30px;
+      background: linear-gradient(90deg, var(--accent1), var(--accent2), var(--accent3));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+    }
+
+    .social-icons a {
+      font-size: 36px;
+      color: #aaa;
+      transition: all 0.3s ease;
+    }
+
+    .social-icons a:hover {
+      color: var(--accent2);
+      transform: scale(1.2) rotate(5deg);
+      text-shadow: 0 0 15px var(--accent1);
+    }
+
+    /* FOOTER */
+    footer{padding:40px; text-align:center; background:rgba(255,255,255,.05); border-top:1px solid var(--stroke)}
+
+    /* Explore Button Style */
+    .explore-btn{
+      margin-top:18px;
+      padding:10px 26px;
+      font-size:18px;
+      font-weight:600;
+      border-radius:40px;
+      border:none;
+      color:var(--txt);
+      background:linear-gradient(90deg, var(--accent2), var(--accent1), var(--accent3));
+      box-shadow:0 0 12px var(--accent1),0 0 24px var(--accent2);
+      cursor:pointer;
+      transition:transform .2s;
+    }
+    .explore-btn:hover{
+      transform:scale(1.08);
+    }
+    .card-grid {
+      display: grid;
+      gap: 18px;         /* Spacing between cards */
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));  /* Responsive columns */
+}
+
+
+
+    .card img {
+      width: 100%;
+      height: 100%;
+     object-fit: cover;       /* Ensures the image fills the card, cropped if necessary */
+     border-radius: 12px;     /* Consistent curvature */
+     display: block;
+}
+
+    
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">RAJESH ARTS</div>
+    <div class="menu-toggle" id="menu-btn"><span></span><span></span><span></span></div>
+    <nav id="nav-links">
+      <a href="#about">About</a>
+      <a href="#courses">Courses</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Join</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1>Unleash The Future Of Art</h1>
+    <p>Step inside a world where brush strokes meet neon lights, and every sketch feels like a cinematic scene.</p>
+    <button class="neon-btn">Join The Revolution</button>
+    <div class="cube" style="left:10%; animation-delay:0s; width:40px;height:40px"></div>
+    <div class="cube" style="left:40%; animation-delay:3s; width:60px;height:60px"></div>
+    <div class="cube" style="left:70%; animation-delay:6s; width:80px;height:80px"></div>
+    <div class="cube" style="left:90%; animation-delay:9s; width:50px;height:50px"></div>
+  </section>
+
+  <!-- ✅ CLASSY ABOUT SECTION -->
+  <section id="about" class="about-section">
+    <div class="about-header">
+      <h2>About <span>Rajesh Arts</span></h2>
+      <p class="subtitle">Where Imagination Meets Class & Creativity</p>
+    </div>
+    <div class="about-container">
+      <div class="about-card"><div class="icon">🎨</div><h3>Art with Soul</h3><p>Every brushstroke at Rajesh Arts carries emotion and timeless creativity, giving students a classy artistic touch.</p></div>
+      <div class="about-card"><div class="icon">🌌</div><h3>Futuristic Vision</h3><p>Blending tradition with modern animation & digital styles, our academy creates artists ready for the future.</p></div>
+      <div class="about-card"><div class="icon">🏆</div><h3>Excellence</h3><p>Guided by experience, we inspire excellence and help students leave their classy mark in the world of art.</p></div>
+    </div>
+  </section>
+
+    <!-- COURSES -->
+  <section id="courses">
+    <h2>🔥 Crazy Futuristic Courses</h2>
+    <div class="card-grid">
+      <!-- Main Courses -->
+      <div class="card">
+        <h3>Oil colour painting</h3>
+        <p>A final coat of varnish made the artwork shine beautifully.</p>
+        <button class="explore-btn" onclick="openWhatsApp('Oil colour painting')">Explore</button>
+      </div>
+      <div class="card">
+        <h3>Acrylic Painting</h3>
+        <p>Strong brushwork creates dramatic movement in the waves.</p>
+        <button class="explore-btn" onclick="openWhatsApp('Acrylic Painting')">Explore</button>
+      </div>
+      <div class="card">
+        <h3>Pencil Shade</h3>
+        <p>The soft texture of the pencil gave depth to the sketch.</p>
+        <button class="explore-btn" onclick="openWhatsApp('Pencil Shade')">Explore</button>
+      </div>
+      <div class="card">
+        <h3>Water colour painting</h3>
+        <p>The soft wash of blue spread beautifully across the paper.</p>
+        <button class="explore-btn" onclick="openWhatsApp('Water colour painting')">Explore</button>
+      </div>
+      <div class="card">
+        <h3>Poster colour painting</h3>
+        <p>Bright colours of poster paint made the artwork eye-catching.</p>
+        <button class="explore-btn" onclick="openWhatsApp('Poster colour painting')">Explore</button>
+      </div>
+    </div>
+
+    <!-- Other Courses -->
+    <h2 style="margin-top:60px;">🎨 Other Courses</h2>
+    <div class="card-grid">
+      <div class="card">
+        <h3>Folk Art</h3>
+        <button class="explore-btn" onclick="openWhatsApp('Folk Art')">Explore</button>
+      </div>
+      <div class="card">
+        <h3>Warli Art</h3>
+        <button class="explore-btn" onclick="openWhatsApp('Warli Art')">Explore</button>
+      </div>
+      <div class="card">
+        <h3>Mandala Art</h3>
+        <button class="explore-btn" onclick="openWhatsApp('Mandala Art')">Explore</button>
+      </div>
+      <div class="card">
+        <h3>Gond Art</h3>
+        <button class="explore-btn" onclick="openWhatsApp('Gond Art')">Explore</button>
+      </div>
+      <div class="card">
+        <h3>Mehendi</h3>
+        <button class="explore-btn" onclick="openWhatsApp('Mehendi')">Explore</button>
+      </div>
+      <div class="card">
+        <h3>Rangoli</h3>
+        <button class="explore-btn" onclick="openWhatsApp('Rangoli')">Explore</button>
+      </div>
+      <div class="card">
+        <h3>20-25 types of Embroidery</h3>
+        <button class="explore-btn" onclick="openWhatsApp('20-25 types of embroidery')">Explore</button>
+      </div>
+      <div class="card">
+        <h3>Crafts</h3>
+        <button class="explore-btn" onclick="openWhatsApp('Crafts')">Explore</button>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <h2>⚡ Gallery Of Madness</h2>
+    <div class="card-grid">
+      <div class="card"><img src="https://i.postimg.cc/D0HdR850/01.jpg" alt="Futuristic neon art sketch" style="width:100%;border-radius:12px"></div>
+      <div class="card"><img src="https://i.postimg.cc/kDPRx8fQ/02.jpg" alt="Cyberpunk painting with neon lights" style="width:100%;border-radius:12px"></div>
+      <div class="card"><img src="https://i.postimg.cc/j2frJ3gj/3.jpg" alt="Digital unrealism futuristic artwork" style="width:100%;border-radius:12px"></div>
+      <div class="card"><img src="https://i.postimg.cc/3xYHdBgK/4.jpg" alt="Digital unrealism futuristic artwork" style="width:100%;border-radius:12px"></div>
+      <div class="card"><img src="https://i.postimg.cc/MThCxb6J/5.jpg" alt="Digital unrealism futuristic artwork" style="width:100%;border-radius:12px"></div>
+      <div class="card"><img src="https://i.postimg.cc/Z5VX0hbc/6.jpg" alt="Digital unrealism futuristic artwork" style="width:100%;border-radius:12px"></div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews">
+    <h2>💥 Student Hype</h2>
+    <div class="card-grid">
+      <div class="card"><p>“Bro this class is like being inside a painting world!” – Abhinav Verma</p></div>
+      <div class="card"><p>Best place to grow creativity with confidence.- Anshuman Tiwari</p></div>
+      <div class="card"><p>“I never believed I could draw like this."– Bhumi</p></div>
+        <div class="card"><p>“Portfolio went from boring to Blade Runner vibes.” – Aastha Seth</p></div>
+          <div class="card"><p>“These classes made me fall in love with art.” – Tejasvita</p></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2>🚀 Join Rajesh Arts</h2>
+    <div class="card-grid">
+      <div class="card"><h3>Get In Touch</h3><p>📍 Plot number :-516, Shivaji Nagar colony 
+kandwa, Varanasi</p><p>📞 +91 99193 71191</p></div>
+      <div class="card"><h3>Scholarships</h3><p>Crazy discounts for futuristic portfolios. Dare to apply.</p></div>
+    </div>
+  </section>
+
+  <!-- SOCIAL LINKS -->
+  <section id="socials">
+    <h2>🌐 Connect With Us</h2>
+    <div class="social-icons">
+      <a href="https://instagram.com/monika.verma.520900" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="https://twitter.com/yourusername" target="_blank"><i class="fab fa-twitter"></i></a>
+      <a href="https://youtube.com/@monikaverma1892?si=zxakgHUkt2e1lH3d" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="https://facebook.com/in/yourusername" target="_blank"><i class="fab fa-facebook"></i></a>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 Developed by LAKSHYA. All Rights Reserved.
+  </footer>
+
+  <!-- WhatsApp Script -->
+  <script>
+    function openWhatsApp(course) {
+      var phoneNumber = "+91 99193 71191"; // Replace with your actual WhatsApp number, e.g. "919812345678"
+      var message = "";
+      if(course === "Oil colour painting") {
+        message = "Hi, I want to explore the Oil colour painting course at Rajesh Arts!";
+      } else if(course === "Acrylic Painting") {
+        message = "Hi, I want to explore the Acrylic painting course at Rajesh Arts!";
+      } else if(course === "Pencil Shade") {
+        message = "Hi, I want to explore the Pencil shade course at Rajesh Arts!";
+      } else if(course === "Water colour painting") {
+        message = "Hi, I want to explore the Water colour Painting course at Rajesh Arts!";
+      } else if(course === "Poster colour painting") {
+        message = "Hi, I want to explore the Poster colour painting course at Rajesh Arts!";
+      } else if(course === "Folk Art") {
+        message = "Hi, I want to explore the Folk Art course at Rajesh Arts!";
+      } else if(course === "Warli Art") {
+        message = "Hi, I want to explore the Warli Art course at Rajesh Arts!";
+      } else if(course === "Mandela Art") {
+        message = "Hi, I want to explore the Mandela Art course at Rajesh Arts!";
+      } else if(course === "Gond Art") {
+        message = "Hi, I want to explore the Gond Art course at Rajesh Arts!";
+      } else if(course === "Mehendi") {
+        message = "Hi, I want to explore the Mehendi course at Rajesh Arts!";
+      } else if(course === "Rangoli") {
+        message = "Hi, I want to explore the Rangoli course at Rajesh Arts!";
+      } else if(course === "20-25 types of embroidery") {
+        message = "Hi, I want to explore the Embroidery course at Rajesh Arts!";
+      } else if(course === "Crafts") {
+        message = "Hi, I want to explore the Crafts course at Rajesh Arts!";
+      } else {
+        message = "Hi, I'm interested in your courses. Please give me the information about your courses and other further information!";
+      }
+      var url = "https://wa.me/" + phoneNumber + "?text=" + encodeURIComponent(message);
+      window.open(url, '_blank');
+    }
+  </script>
+</body>
+</html>
